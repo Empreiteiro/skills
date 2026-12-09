@@ -6,7 +6,7 @@
   "author": { "name": "Empreiteiro" },
   "repository": "https://github.com/Empreiteiro/skills",
   "keywords": [
-    "presentations", "slides", "writing", "editing", "video", "motion", "kinetic-typography", "reels", "animation",
+    "presentations", "slides", "webgl", "shaders", "transitions", "writing", "editing", "video", "motion", "kinetic-typography", "reels", "animation",
     "memes", "social-media", "data", "analytics", "text-to-sql", "llm", "backend", "multi-tenant", "saas",
     "frontend", "ui", "layout", "workflow", "ship", "deploy", "ab-testing", "experiments"
   ],
