@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestão de Conhecimento com Grafos</title>
+<title>Augmented-Generation e Gestão de Conhecimento com Grafos</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1115'/%3E%3Cg stroke='%23A7B3C0' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M19 21L45 18M19 21L32 45M45 18L32 45'/%3E%3C/g%3E%3Ccircle cx='19' cy='21' r='8' fill='%234C9BE8'/%3E%3Ccircle cx='45' cy='18' r='7' fill='%23B86BD6'/%3E%3Ccircle cx='32' cy='45' r='9' fill='%232AACB0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,16 +147,27 @@ pre.code .ln{display:block;margin:0 -32px;padding:0 32px 0 26px;border-left:6px 
 .capa-autor .nome{font-size:36px;font-weight:700}
 .capa-autor .cargo{font:condensed 500 24px var(--mono);color:var(--suave);letter-spacing:.04em}
 
-/* 2 imagem */
-.s-garfo{padding:0;display:grid;place-items:center}
-/* foto do garfo (PNG transparente) sobre o fundo padrão */
-.garfo-foto{width:min(1100px,66%);height:auto;max-height:80%;object-fit:contain}
-.garfo-desenho{display:none;height:84%;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
-.sem-foto .garfo-foto{display:none}
-.sem-foto .garfo-desenho{display:block}
+/* 2 linha do tempo: modelos e janela de contexto (svg gerado por data/llm-timeline/build_timeline.py) */
+.s-linha-tempo{justify-content:center}
+.jc-svg{width:100%;height:100%;display:block;overflow:visible}
+.jc-grade{stroke:var(--linha);stroke-width:1.5;stroke-dasharray:4 7}
+.jc-eixo{stroke:var(--linha-2);stroke-width:2.5}
+.jc-tick{stroke:var(--linha-2);stroke-width:2.5}
+.jc-eixo-y{font:condensed 600 21px var(--mono);fill:var(--apagado);text-anchor:end;dominant-baseline:central}
+.jc-ano{font:condensed 600 24px var(--mono);fill:var(--suave);text-anchor:middle}
+.jc-haste{stroke:var(--linha-2);stroke-width:1.5;stroke-dasharray:2 5}
+.jc-modelo circle{fill:var(--teal);stroke:var(--bg);stroke-width:4}
+.jc-modelo text{font:condensed 600 25px var(--sans);fill:var(--texto);paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round}
+.jc-modelo .jc-ctx{font-weight:700;fill:var(--teal)}
+.jc-ferramenta line{stroke:var(--destaque);stroke-width:2;stroke-dasharray:4 5;opacity:.7}
+.jc-ferramenta path{fill:var(--destaque);stroke:var(--bg);stroke-width:3}
+.jc-ferramenta text{font:condensed 700 24px var(--sans);fill:var(--destaque)}
+.slide.active .jc-modelo,.slide.active .jc-ferramenta{animation:jc-entra .5s ease both;animation-delay:calc(var(--i) * 70ms + .15s)}
+.slide.active .jc-ferramenta{animation-delay:calc(var(--i) * 120ms + 1s)}
+@keyframes jc-entra{from{opacity:0}to{opacity:1}}
 
 /* 4 apps */
-.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-content:start}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-content:start}
 .app{display:flex;flex-direction:column;gap:14px;padding:30px 26px}
 .app svg{width:100%;height:auto;margin-bottom:10px}
 .app p{font-size:26px;line-height:1.35;color:var(--suave);flex:1}
@@ -330,11 +341,11 @@ svg[data-passo="1"] .pk-voce,svg[data-passo="2"] .pk-voce{opacity:1}
 .cmp-rag{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
 .cmp-rag .card{display:flex;flex-direction:column;gap:16px}
 .cmp-fluxo{font:condensed 500 20px var(--mono);color:var(--suave)}
-.cmp-corpo{display:flex;flex-direction:column;gap:12px}
+.cmp-corpo{display:flex;flex-direction:column;gap:12px;flex:1}
 .cmp-rag .trecho{font-size:22px;padding:10px 18px}
 .cmp-rag .trecho.caminho{border-left-color:var(--teal);font:condensed 600 20px/1.4 var(--mono)}
 .cmp-rag .trecho.caminho .rel{font-size:1em}
-.cmp-rag .resposta{font-size:24px;padding:18px 22px;margin-top:6px}
+.cmp-rag .resposta{font-size:24px;padding:18px 22px;margin-top:auto} /* resposta no pé do card: as duas ficam alinhadas */
 .cmp-rag .resposta.certa{border-color:rgba(42,172,176,.6)}
 .trechos{display:flex;flex-direction:column;gap:14px}
 .trecho{background:none;border:1px solid var(--borda);border-left:3px solid var(--azul);border-radius:8px;padding:12px 20px;font-size:25px;line-height:1.35}
@@ -459,8 +470,10 @@ ol.passos{list-style:none;counter-reset:p;display:flex;flex-direction:column;gap
 .fv.ramo span{flex:1;background:none;border:1px solid rgba(42,172,176,.45);border-radius:8px;padding:10px 12px;font-size:18px;line-height:1.3}
 
 /* 22 variantes, 23 banco */
-.var3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-content:start;margin:auto 0} /* blocos no meio do espaço abaixo do título */
-.var3 .card{display:flex;flex-direction:column;gap:14px}
+.var3{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:14px 28px;align-content:start;margin:auto 0} /* blocos no meio do espaço abaixo do título */
+/* cada card usa as duas linhas da grade (subgrid): topo (título + texto) e código; assim os três códigos começam na mesma altura */
+.var3 .card{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+.var3-topo{display:flex;flex-direction:column;gap:14px}
 .var3 svg{width:100%;height:auto;margin:4px 0}
 .var3 p{font-size:24px;color:var(--suave);line-height:1.36}
 pre.code.sm{font-size:22px;padding:16px 20px;line-height:1.5}
@@ -629,7 +642,7 @@ pre.code,pre.code *,code,.anat-code,.anat-code *,.formula{font-variant-ligatures
 <section class="slide s-capa" data-ctrl="capa">
   <div class="grafo fraco capa-grafo"></div>
   <div class="capa-txt">
-    <h1>Gestão de<br>Conhecimento<br>com Grafos</h1>
+    <h1>Augmented-Generation<br>e Gestão de<br>Conhecimento<br>com Grafos</h1>
     <div class="capa-autor">
       <span class="nome">Lucas Democh</span>
       <span class="cargo">Data Scientist · Orion</span>
@@ -648,35 +661,133 @@ pre.code,pre.code *,code,.anat-code,.anat-code *,.formula{font-variant-ligatures
   </aside>
 </section>
 
-<section class="slide s-garfo">
-  <img class="garfo-foto" src="assets/garfo.png" alt="Um garfo" onerror="this.closest('.slide').classList.add('sem-foto')">
-  <svg class="garfo-desenho" viewBox="-270 -25 940 1450" role="img" aria-label="Um garfo">
-    <defs>
-      <linearGradient id="metal" x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0" stop-color="#4A535C"/><stop offset=".38" stop-color="#E9EDF1"/><stop offset=".55" stop-color="#B9C2CB"/><stop offset="1" stop-color="#3E464F"/>
-      </linearGradient>
-      <linearGradient id="brilho-metal" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/>
-      </linearGradient>
-    </defs>
-    <g transform="rotate(24 200 700)">
-      <g fill="url(#metal)">
-        <rect x="132" y="40" width="22" height="370" rx="11"/><rect x="170" y="40" width="22" height="370" rx="11"/>
-        <rect x="208" y="40" width="22" height="370" rx="11"/><rect x="246" y="40" width="22" height="370" rx="11"/>
-        <path d="M132 380 H268 V450 C268 520 232 560 224 612 L220 700 H180 L176 612 C168 560 132 520 132 450 Z"/>
-        <path d="M180 690 H220 C226 820 246 1100 250 1250 C252 1320 230 1362 200 1362 C170 1362 148 1320 150 1250 C154 1100 174 820 180 690 Z"/>
-      </g>
-      <path d="M180 690 H220 C226 820 246 1100 250 1250 C252 1320 230 1362 200 1362 C170 1362 148 1320 150 1250 C154 1100 174 820 180 690 Z" fill="url(#brilho-metal)"/>
-    </g>
-  </svg>
+<section class="slide s-linha-tempo">
+  <!-- linha-do-tempo:inicio -->
+<svg class="jc-svg" viewBox="0 0 1700 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Linha do tempo dos modelos de linguagem e do tamanho da janela de contexto, de 2020 a 2026">
+  <line class="jc-grade" x1="110" y1="700" x2="1640" y2="700"/>
+  <text class="jc-eixo-y" x="96" y="700">1K</text>
+  <line class="jc-grade" x1="110" y1="542" x2="1640" y2="542"/>
+  <text class="jc-eixo-y" x="96" y="542">10K</text>
+  <line class="jc-grade" x1="110" y1="385" x2="1640" y2="385"/>
+  <text class="jc-eixo-y" x="96" y="385">100K</text>
+  <line class="jc-grade" x1="110" y1="228" x2="1640" y2="228"/>
+  <text class="jc-eixo-y" x="96" y="228">1M</text>
+  <line class="jc-grade" x1="110" y1="70" x2="1640" y2="70"/>
+  <text class="jc-eixo-y" x="96" y="70">10M</text>
+  <line class="jc-eixo" x1="110" y1="750" x2="1640" y2="750"/>
+  <line class="jc-tick" x1="130" y1="750" x2="130" y2="764"/>
+  <text class="jc-ano" x="244" y="794">2020</text>
+  <line class="jc-tick" x1="359" y1="750" x2="359" y2="764"/>
+  <text class="jc-ano" x="473" y="794">2021</text>
+  <line class="jc-tick" x1="588" y1="750" x2="588" y2="764"/>
+  <text class="jc-ano" x="702" y="794">2022</text>
+  <line class="jc-tick" x1="816" y1="750" x2="816" y2="764"/>
+  <text class="jc-ano" x="931" y="794">2023</text>
+  <line class="jc-tick" x1="1045" y1="750" x2="1045" y2="764"/>
+  <text class="jc-ano" x="1160" y="794">2024</text>
+  <line class="jc-tick" x1="1274" y1="750" x2="1274" y2="764"/>
+  <text class="jc-ano" x="1388" y="794">2025</text>
+  <line class="jc-tick" x1="1503" y1="750" x2="1503" y2="764"/>
+  <text class="jc-ano" x="1617" y="794">2026</text>
+  <g class="jc-ferramenta" style="--i:0">
+    <line x1="774" y1="760" x2="774" y2="822"/>
+    <path d="M774,741 l9,9 l-9,9 l-9,-9 z"/>
+    <text x="778" y="846" text-anchor="end">LangChain</text>
+  </g>
+  <g class="jc-ferramenta" style="--i:1">
+    <line x1="796" y1="760" x2="796" y2="858"/>
+    <path d="M796,741 l9,9 l-9,9 l-9,-9 z"/>
+    <text x="800" y="882" text-anchor="end">ChatGPT</text>
+  </g>
+  <g class="jc-ferramenta" style="--i:2">
+    <line x1="844" y1="760" x2="844" y2="858"/>
+    <path d="M844,741 l9,9 l-9,9 l-9,-9 z"/>
+    <text x="840" y="882" text-anchor="start">Langflow</text>
+  </g>
+  <g class="jc-ferramenta" style="--i:3">
+    <line x1="863" y1="760" x2="863" y2="822"/>
+    <path d="M863,741 l9,9 l-9,9 l-9,-9 z"/>
+    <text x="859" y="846" text-anchor="start">Cursor</text>
+  </g>
+  <g class="jc-ferramenta" style="--i:4">
+    <line x1="1307" y1="760" x2="1307" y2="822"/>
+    <path d="M1307,741 l9,9 l-9,9 l-9,-9 z"/>
+    <text x="1307" y="846" text-anchor="middle">Claude Code</text>
+  </g>
+  <g class="jc-modelo" style="--i:0">
+    <line class="jc-haste" x1="232" y1="660" x2="232" y2="750"/>
+    <circle cx="232" cy="651" r="9"/>
+    <text x="250" y="649" text-anchor="start"><tspan class="jc-nome">GPT-3</tspan><tspan class="jc-ctx" x="250" dy="30">2K</tspan></text>
+  </g>
+  <g class="jc-modelo" style="--i:1">
+    <line class="jc-haste" x1="854" y1="613" x2="854" y2="750"/>
+    <circle cx="854" cy="604" r="9"/>
+    <text x="836" y="602" text-anchor="end"><tspan class="jc-nome">GPT-3.5 Turbo</tspan><tspan class="jc-ctx" x="836" dy="30">4K</tspan></text>
+  </g>
+  <g class="jc-modelo" style="--i:2">
+    <line class="jc-haste" x1="863" y1="565" x2="863" y2="750"/>
+    <circle cx="863" cy="556" r="9"/>
+    <text x="881" y="554" text-anchor="start"><tspan class="jc-nome">GPT-4</tspan><tspan class="jc-ctx" x="881" dy="30">8K</tspan></text>
+  </g>
+  <g class="jc-modelo" style="--i:3">
+    <line class="jc-haste" x1="937" y1="394" x2="937" y2="750"/>
+    <circle cx="937" cy="385" r="9"/>
+    <text x="937" y="329" text-anchor="middle"><tspan class="jc-nome">Claude 2</tspan><tspan class="jc-ctx" x="937" dy="30">100K</tspan></text>
+  </g>
+  <g class="jc-modelo" style="--i:4">
+    <line class="jc-haste" x1="1010" y1="377" x2="1010" y2="750"/>
+    <circle cx="1010" cy="368" r="9"/>
+    <text x="1002" y="414" text-anchor="start"><tspan class="jc-nome">GPT-4 Turbo</tspan><tspan class="jc-ctx" x="1002" dy="30">128K</tspan></text>
+  </g>
+  <g class="jc-modelo" style="--i:5">
+    <line class="jc-haste" x1="1073" y1="236" x2="1073" y2="750"/>
+    <circle cx="1073" cy="228" r="9"/>
+    <text x="1073" y="172" text-anchor="middle"><tspan class="jc-nome">Gemini 1.5 Pro</tspan><tspan class="jc-ctx" x="1073" dy="30">1M</tspan></text>
+  </g>
+  <g class="jc-modelo" style="--i:6">
+    <line class="jc-haste" x1="1085" y1="347" x2="1085" y2="750"/>
+    <circle cx="1085" cy="338" r="9"/>
+    <text x="1085" y="282" text-anchor="middle"><tspan class="jc-nome">Claude 3</tspan><tspan class="jc-ctx" x="1085" dy="30">200K</tspan></text>
+  </g>
+  <g class="jc-modelo" style="--i:7">
+    <line class="jc-haste" x1="1173" y1="377" x2="1173" y2="750"/>
+    <circle cx="1173" cy="368" r="9"/>
+    <text x="1191" y="366" text-anchor="start"><tspan class="jc-nome">Llama 3.1</tspan><tspan class="jc-ctx" x="1191" dy="30">128K</tspan></text>
+  </g>
+  <g class="jc-modelo" style="--i:8">
+    <line class="jc-haste" x1="1334" y1="79" x2="1334" y2="750"/>
+    <circle cx="1334" cy="70" r="9"/>
+    <text x="1352" y="68" text-anchor="start"><tspan class="jc-nome">Llama 4 Scout</tspan><tspan class="jc-ctx" x="1352" dy="30">10M</tspan></text>
+  </g>
+  <g class="jc-modelo" style="--i:9">
+    <line class="jc-haste" x1="1339" y1="236" x2="1339" y2="750"/>
+    <circle cx="1339" cy="228" r="9"/>
+    <text x="1321" y="226" text-anchor="end"><tspan class="jc-nome">GPT-4.1</tspan><tspan class="jc-ctx" x="1321" dy="30">1M</tspan></text>
+  </g>
+  <g class="jc-modelo" style="--i:10">
+    <line class="jc-haste" x1="1411" y1="299" x2="1411" y2="750"/>
+    <circle cx="1411" cy="290" r="9"/>
+    <text x="1429" y="288" text-anchor="start"><tspan class="jc-nome">GPT-5</tspan><tspan class="jc-ctx" x="1429" dy="30">400K</tspan></text>
+  </g>
+  <g class="jc-modelo" style="--i:11">
+    <line class="jc-haste" x1="1524" y1="236" x2="1524" y2="750"/>
+    <circle cx="1524" cy="228" r="9"/>
+    <text x="1524" y="172" text-anchor="middle"><tspan class="jc-nome">Claude Opus 4.6</tspan><tspan class="jc-ctx" x="1524" dy="30">1M</tspan></text>
+  </g>
+</svg>
+<!-- linha-do-tempo:fim -->
   <aside class="notes">
-    <p>Piada de abertura. Deixar o garfo na tela uns segundos, sem falar nada.</p>
-    <p>Depois: “Calma, não é garfo. É grafo, com R.” Daqui em diante, só grafo.</p>
+    <p>⏱ Uns 2 minutos, logo depois da capa.</p>
+    <p>Antes de falar de grafo, o contexto em que a gente está. Em 2020, o GPT-3 lia 2 mil tokens de uma vez, umas poucas páginas. O GPT-4, em 2023, lia 8 mil.</p>
+    <p>Em três anos isso subiu para 100 mil, 200 mil, 1 milhão de tokens; o Llama 4 Scout anuncia 10 milhões. A escala do gráfico é logarítmica: cada linha é dez vezes a anterior.</p>
+    <p>Embaixo, em amarelo, os lançamentos que vieram junto: o ChatGPT, que levou LLM para todo mundo no fim de 2022; LangChain e Langflow para montar aplicações com LLM; Cursor e Claude Code para programar com eles.</p>
+    <p>É isso que obriga a perguntar, no próximo slide, se grafo ainda faz sentido.</p>
   </aside>
   <aside class="explica">
-    <p><b>A ideia.</b> Piada para quebrar o gelo. Grafo e garfo se confundem o tempo todo, na fala e no teclado. Mostrar o garfo sem dizer nada faz a sala rir e fixa a palavra certa.</p>
-    <p><b>Na tela.</b> Só a foto de um garfo, sem texto.</p>
-    <p><b>Liga com.</b> Não tem conteúdo. Serve para criar um momento leve antes do slide honesto sobre o hype.</p>
+    <p><b>A ideia.</b> A janela de contexto é quanto texto o modelo lê de uma vez. Ela cresceu umas cinco mil vezes em seis anos, de 2K tokens (GPT-3, 2020) a 1M nos modelos de ponta e 10M anunciados no Llama 4 Scout. No meio do caminho, o ChatGPT (nov/2022) levou LLM para o público geral, e surgiram as ferramentas para construir com LLMs (LangChain, out/2022; Langflow, fev/2023) e para programar com eles (Cursor, mar/2023; Claude Code, fev/2025).</p>
+    <p><b>Na tela.</b> Só a linha do tempo, sem título. Cada ponto é um modelo, na data de lançamento e na altura do tamanho do contexto (escala logarítmica, de 1K a 10M). Os losangos amarelos no eixo marcam lançamentos: ChatGPT e as ferramentas. Os pontos aparecem da esquerda para a direita quando o slide entra.</p>
+    <p><b>Detalhe.</b> Os números são os do lançamento de cada modelo: o GPT-4 também saiu com uma versão de 32K, o Gemini 1.5 Pro chegou depois a 2M, e o 1M do Claude Opus 4.6 começou em beta. Fontes em <code>data/llm-timeline/README.md</code>.</p>
+    <p><b>Liga com.</b> O slide 3, “Grafos ainda são úteis?”: contexto longo e agentes de código que buscam sozinhos (como Cursor e Claude Code) são justamente o que tirou força do grafo como remendo de busca.</p>
   </aside>
 </section>
 
@@ -704,7 +815,7 @@ pre.code,pre.code *,code,.anat-code,.anat-code *,.formula{font-variant-ligatures
     </div>
   </div>
   <aside class="notes">
-    <p>⏱ Uns 2 minutos, logo depois da piada do garfo.</p>
+    <p>⏱ Uns 2 minutos, logo depois da capa.</p>
     <p>Sendo honesto: parte do hype de grafo passou.</p>
     <p>Perdeu força: grafo como remendo de busca. Contexto longo e modelos melhores resolvem muita coisa que antes pedia GraphRAG. Agentes que buscam sozinhos: agente de código navega pelos arquivos com busca textual, sem índice nenhum. E o custo de manutenção: extrair é caro, tem erro, e o grafo envelhece.</p>
     <p>Continua valendo, ou vale mais: pergunta de relação e de agregação. Precisão e auditoria: a mesma consulta dá a mesma resposta, e o caminho fica visível. Memória de agentes: entidades, decisões e relações entre sessões. Permissões e linhagem de dados. E construir ficou mais barato, porque o LLM faz a extração.</p>
@@ -814,30 +925,18 @@ pre.code,pre.code *,code,.anat-code,.anat-code *,.formula{font-variant-ligatures
       <h3>Google Maps</h3>
       <p>Cada trecho tem um custo: metros, minutos.</p>
     </div>
-    <div class="card app">
-      <div class="app-tipo">Graus de distância</div>
-      <svg viewBox="0 0 320 180">
-        <line x1="50" y1="90" x2="160" y2="90" class="ln-g"/><line x1="160" y1="90" x2="270" y2="90" class="ln-g" style="stroke-dasharray:7 6"/>
-        <circle cx="50" cy="90" r="26" style="fill:var(--azul)"/><circle cx="160" cy="90" r="22" style="fill:var(--roxo)"/><circle cx="270" cy="90" r="22" style="fill:#4A5868"/>
-        <text x="105" y="70" class="sv-r">1º</text><text x="215" y="70" class="sv-r">2º</text>
-        <text x="50" y="150" class="sv-l">você</text><text x="160" y="150" class="sv-l">contato</text><text x="270" y="150" class="sv-l" style="font-size:17px">do contato</text>
-      </svg>
-      <h3>LinkedIn</h3>
-      <p>Conexão de 2º grau é o contato do seu contato.</p>
-    </div>
   </div>
   <aside class="notes">
     <p>Passar rápido. É só para mostrar que grafo não é coisa de livro.</p>
     <p>Instagram: seguir tem direção. Você segue, a pessoa não precisa seguir de volta.</p>
     <p>Spotify: dois tipos de coisa, gente e música, e a ligação sempre cruza de um lado para o outro. Isso é um grafo bipartido. Recomendação sai daí.</p>
     <p>Google Maps: cada trecho tem um custo, e a rota é o menor caminho num grafo ponderado. É o problema que o algoritmo de Dijkstra resolve.</p>
-    <p>LinkedIn: conexão de 2º grau é o contato do contato. É distância no grafo.</p>
     <p>Transição: a faculdade também é um grafo. Vamos montar.</p>
   </aside>
   <aside class="explica">
     <p><b>A ideia.</b> Grafo não é coisa de livro. Os apps que todo mundo usa são grafos, e cada um mostra uma característica diferente.</p>
-    <p><b>Na tela.</b> Instagram: a aresta tem direção, porque seguir não é recíproco. Spotify: grafo bipartido, com dois tipos de nó (gente e música) e a aresta sempre ligando um de cada lado. Google Maps: grafo ponderado, cada trecho tem um custo e a rota é o menor caminho. LinkedIn: distância, a conexão de 2º grau é o contato do contato.</p>
-    <p><b>Liga com.</b> Esse vocabulário volta. Direção aparece nas setas do Cypher, peso nas relações do GraphRAG, menor caminho no shortestPath e distância nos saltos das consultas.</p>
+    <p><b>Na tela.</b> Instagram: a aresta tem direção, porque seguir não é recíproco. Spotify: grafo bipartido, com dois tipos de nó (gente e música) e a aresta sempre ligando um de cada lado. Google Maps: grafo ponderado, cada trecho tem um custo e a rota é o menor caminho.</p>
+    <p><b>Liga com.</b> Esse vocabulário volta. Direção aparece nas setas do Cypher, peso nas relações do GraphRAG e menor caminho no shortestPath.</p>
   </aside>
 </section>
 
@@ -1341,7 +1440,7 @@ pre.code,pre.code *,code,.anat-code,.anat-code *,.formula{font-variant-ligatures
 
 <section class="slide s-index" data-steps="1">
   <div class="kicker"><b>04</b> · Grafos e IA · indexação</div>
-  <h2>Como o GraphRAG monta o grafo</h2>
+  <h2>Como o Grafo é montado</h2>
   <div class="pipe-janela">
     <div class="pipe-trilho">
     <div class="pipe-pagina">
@@ -1398,11 +1497,11 @@ pre.code,pre.code *,code,.anat-code,.anat-code *,.formula{font-variant-ligatures
     <p><b>A ideia.</b> O pipeline de indexação do GraphRAG, que roda inteiro antes de qualquer pergunta. Os documentos viram texto, o texto é cortado em pedaços, o LLM extrai entidades e relações de cada pedaço, o Leiden acha as comunidades, o LLM escreve um resumo por comunidade, as descrições das entidades viram embeddings e tudo é salvo em tabelas.</p>
     <p><b>Na tela.</b> Oito etapas em duas páginas de quatro. No clique, a faixa desliza da primeira página (texto, chunks, entidades, relações) para a segunda (Leiden, resumos, embeddings, tabelas).</p>
     <p><b>O que destacar.</b> A extração é a etapa mais cara, com pelo menos uma chamada de LLM por pedaço de texto. Os resumos alimentam o global search, e os embeddings são a porta de entrada do local search.</p>
-    <p><b>Liga com.</b> O próximo slide mostra as tabelas da última etapa.</p>
+    <p><b>Liga com.</b> O próximo slide mostra como esse grafo é usado para responder: local search e global search.</p>
   </aside>
 </section>
 
-<section class="slide">
+<section class="slide" data-oculto>
   <div class="kicker"><b>04</b> · Grafos e IA · armazenamento</div>
   <h2>O grafo é uma tabela de nós e uma tabela de arestas.</h2>
   <div class="corpo tab-wrap">
@@ -1450,7 +1549,7 @@ pre.code,pre.code *,code,.anat-code,.anat-code *,.formula{font-variant-ligatures
   </aside>
 </section>
 
-<section class="slide s-prompt" data-steps="1">
+<section class="slide s-prompt" data-steps="1" data-oculto>
   <div class="kicker"><b>04</b> · Grafos e IA</div>
   <h2>A IA nunca vê o grafo</h2>
   <div class="corpo prompt-wrap">
@@ -1565,16 +1664,20 @@ Pergunta: <span class="var q">{pergunta}</span><span class="valor"><span class="
   <h2>Três jeitos de a IA consultar um banco de grafos</h2>
   <div class="var3">
     <div class="card">
-      <h3>Vetor + travessia</h3>
-      <p>A busca vetorial acha os nós de entrada. Um Cypher fixo, escrito por você, percorre os vizinhos.</p>
+      <div class="var3-topo">
+        <h3>Vetor + travessia</h3>
+        <p>A busca vetorial acha os nós de entrada. Um Cypher fixo, escrito por você, percorre os vizinhos.</p>
+      </div>
 <pre class="code sm" data-lang="cypher">MATCH (t:Tema)&lt;-[:SOBRE]-(c:TCC)
       &lt;-[:ORIENTA]-(p:Professor)
 WHERE t.id IN $entrada
 RETURN p.nome, c.nome</pre>
     </div>
     <div class="card fragment">
-      <h3>Text2Cypher</h3>
-      <p>O LLM escreve a consulta. O banco executa.</p>
+      <div class="var3-topo">
+        <h3>Text2Cypher</h3>
+        <p>O LLM escreve a consulta. O banco executa.</p>
+      </div>
 <pre class="code sm" data-lang="cypher">MATCH (p:Professor)
       -[:ORIENTA]->(:TCC)
       -[:SOBRE]->(t:Tema)
@@ -1582,8 +1685,10 @@ WHERE t.nome = "GraphRAG"
 RETURN p.nome</pre>
     </div>
     <div class="card fragment">
-      <div class="tipo-top"><h3>Grafo como ferramenta</h3><span class="tag teal">MCP</span></div>
-      <p>O agente decide quando chamar cada função, passo a passo.</p>
+      <div class="var3-topo">
+        <div class="tipo-top"><h3>Grafo como ferramenta</h3><span class="tag teal">MCP</span></div>
+        <p>O agente decide quando chamar cada função, passo a passo.</p>
+      </div>
 <pre class="code sm" data-lang="tool">buscar_entidade("GraphRAG")
 → Tema t_graphrag
 

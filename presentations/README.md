@@ -4,7 +4,8 @@ Published at <https://empreiteiro.github.io/skills/>, always the version on `mai
 
 | Presentation | Language | Slides | Folder |
 |---|---|---|---|
-| Gestão de Conhecimento com Grafos (knowledge management with graphs) | pt-BR | 29 (23 shown, 6 hidden backups) | [knowledge-management-with-graphs](knowledge-management-with-graphs/) |
+| Augmented-Generation e Gestão de Conhecimento com Grafos (augmented generation and knowledge management with graphs) | pt-BR | 29 (21 shown, 8 hidden backups) | [knowledge-management-with-graphs](knowledge-management-with-graphs/) |
+| Queryable sales pitch | en | 11 (10 shown, 1 hidden backup) | [queryable-sales-pitch](queryable-sales-pitch/) |
 
 ## Adding a presentation
 
@@ -25,6 +26,11 @@ Use the `presentation-create` skill, or by hand:
 `build_site.py` copies every `<slug>/` to the site and writes an index page with the decks, and GitHub Pages serves
 it. To see the site before pushing: `python presentations/build_site.py _site` and serve `_site/` with any static
 server. Decks whose folder starts with `_` (the template) are not published.
+
+## Reviewing a presentation
+
+[`review-editor-prompt.md`](review-editor-prompt.md) has the prompts to build a review editor for a deck (an
+Artifact on claude.ai where you pin comments to the slides) and to resolve the open comments afterwards.
 
 ## Folder layout
 

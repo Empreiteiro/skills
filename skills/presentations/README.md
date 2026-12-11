@@ -12,6 +12,7 @@ them before they are shown: structure, rendered slides and facts. The decks them
 | `presentation-slide` | Add, edit, reorder or hide slides, with notes, explanations, fragments and controller steps |
 | `presentation-graph` | Graph slides with D3: data, deterministic layout, legible labels, real datasets |
 | `presentation-export` | PDF, one image per slide, or a single-slide screenshot at 1920×1080 (headless Chrome) |
+| `presentation-webgl-transitions` | Scene-based WebGL decks (three.js + GLSL) and ten cinematic transitions: fold, wash, flaps, slam, daybreak, line, tear, portals |
 
 ## Checking
 

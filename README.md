@@ -6,7 +6,7 @@ scripts need.
 
 | Category | What it is for | Skills |
 |---|---|---|
-| [`presentations/`](skills/presentations/README.md) | Creating and checking HTML presentations | `presentation-create`, `presentation-slide`, `presentation-graph`, `presentation-export`, `presentation-check-structure`, `presentation-check-visual`, `presentation-check-facts`, `presentation-review` |
+| [`presentations/`](skills/presentations/README.md) | Creating and checking HTML presentations | `presentation-create`, `presentation-slide`, `presentation-graph`, `presentation-export`, `presentation-webgl-transitions`, `presentation-check-structure`, `presentation-check-visual`, `presentation-check-facts`, `presentation-review` |
 | [`writing/`](skills/writing/README.md) | Brand copy without AI tells, and the craft of fourteen forms from fiction to technical docs | `write`, `no-ai-slop`, `humanizer`, `writing-*` (14) |
 | [`video/`](skills/video/README.md) | Video and motion made by code, rendered frame by frame | `animated-reel`, `kinetic-film` |
 | [`memes/`](skills/memes/README.md) | Writing and rendering posts and reels for a humor/meme page | `meme-post`, `meme-chart`, `meme-reel`, `meme-game` |
